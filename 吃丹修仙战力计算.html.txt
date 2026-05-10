@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三玖吃丹修仙助手</title>
+    <style>
+        :root {
+            --primary-color: #007AFF;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --border-color: #e5e5e5;
+            --success-color: #28a745;
+            --warning-color: #ff9800;
+            --danger-color: #ff6b6b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 16px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .site-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .header-links {
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        
+        .header-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .header-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .link-separator {
+            margin: 0 8px;
+            color: var(--border-color);
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .input-row .form-control:first-child {
+            flex: 1;
+        }
+        
+        .input-row .form-control:last-child {
+            width: 100px;
+        }
+        
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .switch-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .switch-input {
+            display: none;
+        }
+        
+        .switch-slider {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            transition: background 0.2s;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .switch-slider::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+        }
+        
+        .switch-input:checked + .switch-slider {
+            background: var(--primary-color);
+        }
+        
+        .switch-input:checked + .switch-slider::before {
+            transform: translateX(20px);
+        }
+        
+        .switch-label {
+            font-size: 14px;
+            color: var(--text-color);
+        }
+        
+        .result-section {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .result-item {
+            background: var(--bg-color);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .result-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        
+        .result-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .result-value.highlight {
+            font-size: 18px;
+            color: var(--success-color);
+        }
+        
+        .calc-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-color);
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .calc-detail-header:hover {
+            background: #e8e8e8;
+        }
+        
+        .calc-detail-content {
+            display: none;
+            padding: 16px;
+            background: var(--bg-color);
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        
+        .calc-detail-content.show {
+            display: block;
+        }
+        
+        .error-message {
+            background: #fff5f5;
+            color: var(--danger-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .calculator-section {
+            display: none;
+        }
+        
+        .calculator-section.active {
+            display: block;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .income-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .income-table th, .income-table td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .income-table th {
+            background: var(--bg-color);
+            font-weight: 600;
+        }
+        
+        .income-toggle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--bg-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .income-table-wrapper {
+            display: none;
+        }
+        
+        .income-table-wrapper.show {
+            display: block;
+        }
+        
+        .custom-input-wrapper {
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .custom-input-wrapper.show {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+        
+        .footer-links {
+            margin-top: 8px;
+        }
+        
+        .footer-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 480px) {
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .calc-selector {
+                width: 100%;
+            }
+            
+            .result-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="site-title">三玖吃丹修仙助手</h1>
+            <p class="site-subtitle">精准计算，助你飞升</p>
+            <div class="header-links">
+                <a href="https://qm.qq.com/q/dVQUyy63Di" target="_blank">QQ群：1105018929</a>
+                <span class="link-separator">|</span>
+                <a href="https://pay.ldxp.cn/shop/7PR9IKI0/2e85aj" target="_blank">点我脚本自助下单</a>
+            </div>
+        </header>
+        
+        <!-- 收益加成表 -->
+        <div class="card" id="income-table-card">
+            <div class="card-header">
+                <span class="card-title">挂机收益加成表</span>
+            </div>
+            <div class="card-body">
+                <p class="form-hint" style="margin-bottom: 12px;">收益加成每5秒计算一次，使用复利算法</p>
+                <div class="income-toggle-header" onclick="toggleIncomeTable(this)">
+                    <span>点击展开/收起收益表</span>
+                    <span>▼</span>
+                </div>
+                <div class="income-table-wrapper" id="income-table-content">
+                    <div style="overflow-x: auto;">
+                        <table class="income-table" style="margin-top: 12px;">
+                            <thead>
+                                <tr>
+                                    <th>天赋等级</th>
+                                    <th>0-1小时</th>
+                                    <th>1-2小时</th>
+                                    <th>2-4小时</th>
+                                    <th>4-24小时</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background:#f8f8f8;"><td style="font-weight:600">0级（普通天赋）</td><td>0.0200%</td><td>0.0100%</td><td>0.0050%</td><td>0.0010%</td></tr>
+                                <tr><td>1级天赋</td><td>0.0220%</td><td>0.0110%</td><td>0.0055%</td><td>0.0011%</td></tr>
+                                <tr><td>2级天赋</td><td>0.0240%</td><td>0.0120%</td><td>0.0060%</td><td>0.0012%</td></tr>
+                                <tr><td>3级天赋</td><td>0.0260%</td><td>0.0130%</td><td>0.0065%</td><td>0.0013%</td></tr>
+                                <tr><td>4级天赋</td><td>0.0280%</td><td>0.0140%</td><td>0.0070%</td><td>0.0014%</td></tr>
+                                <tr><td>5级天赋</td><td>0.0300%</td><td>0.0150%</td><td>0.0075%</td><td>0.0015%</td></tr>
+                                <tr><td>6级天赋</td><td>0.0320%</td><td>0.0160%</td><td>0.0080%</td><td>0.0016%</td></tr>
+                                <tr><td>7级天赋</td><td>0.0340%</td><td>0.0170%</td><td>0.0085%</td><td>0.0017%</td></tr>
+                                <tr><td>8级天赋</td><td>0.0360%</td><td>0.0180%</td><td>0.0090%</td><td>0.0018%</td></tr>
+                                <tr><td>9级天赋</td><td>0.0380%</td><td>0.0190%</td><td>0.0095%</td><td>0.0019%</td></tr>
+                                <tr style="background:#fff8e6;"><td style="font-weight:600">10级天赋（满级）</td><td>0.0400%</td><td>0.0200%</td><td>0.0100%</td><td>0.0020%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 计算器 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">计算器</span>
+                <div class="calc-selector">
+                    <label>类型：</label>
+                    <select id="calc-type" class="form-control" onchange="switchCalculator()" style="width: auto;">
+                        <option value="pool" selected>挂机池计算</option>
+                        <option value="daily4h">自定义泡澡计算</option>
+                        <option value="wuji">无极魔丹计算</option>
+                        <option value="treasure">轮回秘宝计算</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- 挂机池计算 -->
+                <div id="calc-pool" class="calculator-section active">
+                    <div class="form-group">
+                        <label class="form-label">计算模式</label>
+                        <select id="pool-mode" class="form-control" onchange="togglePoolMode()">
+                            <option value="power">到达目标战力需要多少时间</option>
+                            <option value="time">挂机到指定时间能达到多少战力</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">当前战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="pool-current-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="pool-current-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="pool-target-power-group">
+                        <label class="form-label">目标战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="pool-target-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="pool-target-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group hidden" id="pool-target-time-group">
+                        <label class="form-label">目标时间</label>
+                        <input type="datetime-local" id="pool-target-time" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">天赋等级</label>
+                        <select id="pool-talent" class="form-control">
+                            <option value="0">0级（普通天赋）</option>
+                            <option value="1">1级天赋</option>
+                            <option value="2">2级天赋</option>
+                            <option value="3">3级天赋</option>
+                            <option value="4">4级天赋</option>
+                            <option value="5">5级天赋</option>
+                            <option value="6">6级天赋</option>
+                            <option value="7">7级天赋</option>
+                            <option value="8">8级天赋</option>
+                            <option value="9">9级天赋</option>
+                            <option value="10">10级天赋（满级）</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">当前已挂机时长（今日）</label>
+                        <select id="pool-hang-time" class="form-control" onchange="toggleHangTimeCustom('pool-hang-time', 'pool-custom-time-wrapper')">
+                            <option value="0-1">0-1小时（刚开始或刚重置）</option>
+                            <option value="1-2">1-2小时</option>
+                            <option value="2-4">2-4小时</option>
+                            <option value="4-24">4-24小时（已达最低收益阶段）</option>
+                            <option value="custom">自定义输入</option>
+                        </select>
+                        <div class="custom-input-wrapper" id="pool-custom-time-wrapper">
+                            <input type="number" id="pool-custom-time" class="form-control" placeholder="输入已挂机小时数" step="0.01" min="0" max="24">
+                            <p class="form-hint">请输入0-24之间的小时数，支持小数</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 搓澡巾功能 -->
+                    <div class="form-group">
+                        <label class="switch-container">
+                            <input type="checkbox" id="pool-use-towel" class="switch-input" onchange="togglePoolTowel()">
+                            <span class="switch-slider"></span>
+                            <span class="switch-label">使用搓澡巾重置收益</span>
+                        </label>
+                        <div id="pool-towel-config" class="hidden" style="margin-top: 10px; padding: 10px; background: var(--bg-color); border-radius: 6px;">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label class="form-label">第一次使用时间（挂机多少小时后）</label>
+                                <input type="number" id="pool-towel-first-time" class="form-control" value="4" min="0" max="24" step="0.1">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">使用次数</label>
+                                <input type="number" id="pool-towel-count" class="form-control" value="1" min="1" max="10">
+                            </div>
+                            <p class="form-hint" style="margin-top: 8px;">搓澡巾功能：使用后重置收益到最高档，之后每次间隔4小时使用</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 六道秘宝功能 -->
+                    <div class="form-group">
+                        <label class="switch-container">
+                            <input type="checkbox" id="pool-use-treasure" class="switch-input" onchange="togglePoolTreasure()">
+                            <span class="switch-slider"></span>
+                            <span class="switch-label">5轮回秘宝功能（每日获得额外无极魔丹）</span>
+                        </label>
+                        <div id="pool-treasure-config" class="hidden" style="margin-top: 10px; padding: 10px; background: var(--bg-color); border-radius: 6px;">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label class="form-label">每日获得无极魔丹数量</label>
+                                <input type="number" id="pool-daily-pills" class="form-control" value="2000" min="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="switch-container">
+                                    <input type="checkbox" id="pool-pill-used-today" class="switch-input">
+                                    <span class="switch-slider"></span>
+                                    <span class="switch-label">今日已吃无极魔丹</span>
+                                </label>
+                                <p class="form-hint" style="margin-top: 6px;">开启后，计算当天不再吃无极魔丹（因为今天已经吃过了）</p>
+                            </div>
+                            <p class="form-hint" style="margin-top: 8px;">每颗无极魔丹提供0.010000%的战力加成，每天凌晨结算</p>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="calculatePool()">开始计算</button>
+                    
+                    <div class="error-message" id="pool-error"></div>
+                    
+                    <div class="result-section" id="pool-result">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">当前战斗力</div>
+                                <div class="result-value" id="pool-result-current">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label" id="pool-result-target-label">目标战斗力</div>
+                                <div class="result-value" id="pool-result-target">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">当前收益率</div>
+                                <div class="result-value" id="pool-result-rate">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-grid" id="pool-time-result">
+                            <div class="result-item">
+                                <div class="result-label">所需时间</div>
+                                <div class="result-value" id="pool-result-time">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">预计到达时间</div>
+                                <div class="result-value" id="pool-result-arrival">-</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 详细计算过程 -->
+                        <div class="calc-detail-header" onclick="toggleDetailContent('pool-detail-content')">
+                            <span>详细计算过程</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="calc-detail-content" id="pool-detail-content"></div>
+                    </div>
+                </div>
+                
+                <!-- 自定义泡澡计算 -->
+                <div id="calc-daily4h" class="calculator-section">
+                    <div class="form-group">
+                        <label class="form-label">计算模式</label>
+                        <select id="daily4h-mode" class="form-control" onchange="toggleDaily4hMode()">
+                            <option value="power">到达目标战力需要多少天</option>
+                            <option value="time">指定天数后能达到多少战力</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">每天挂机时长（小时）</label>
+                        <input type="number" id="daily4h-daily-hours" class="form-control" placeholder="输入每天挂机小时数" min="1" max="24" step="0.01" value="4">
+                        <p class="form-hint" style="margin-top: 6px;">范围 1-24 小时，支持两位小数。超过该时长后当天不再计算收益，第二天重新开始。</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">当前战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="daily4h-current-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="daily4h-current-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="daily4h-target-power-group">
+                        <label class="form-label">目标战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="daily4h-target-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="daily4h-target-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group hidden" id="daily4h-days-group">
+                        <label class="form-label">挂机天数</label>
+                        <input type="number" id="daily4h-days" class="form-control" placeholder="输入天数" min="1" value="7">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">天赋等级</label>
+                        <select id="daily4h-talent" class="form-control">
+                            <option value="0">0级（普通天赋）</option>
+                            <option value="1">1级天赋</option>
+                            <option value="2">2级天赋</option>
+                            <option value="3">3级天赋</option>
+                            <option value="4">4级天赋</option>
+                            <option value="5">5级天赋</option>
+                            <option value="6">6级天赋</option>
+                            <option value="7">7级天赋</option>
+                            <option value="8">8级天赋</option>
+                            <option value="9">9级天赋</option>
+                            <option value="10">10级天赋（满级）</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">当前已挂机时长（今日）</label>
+                        <select id="daily4h-hang-time" class="form-control" onchange="toggleDaily4hCustomTime()">
+                            <option value="0">0-1小时（刚开始或刚重置）</option>
+                            <option value="1">1-2小时</option>
+                            <option value="2">2-4小时</option>
+                            <option value="4">4-24小时（已进入最低收益阶段）</option>
+                            <option value="full">已达每日上限（今日无收益）</option>
+                            <option value="custom">自定义时长</option>
+                        </select>
+                        <div id="daily4h-custom-time-group" class="hidden" style="margin-top: 10px;">
+                            <div class="input-row">
+                                <input type="number" id="daily4h-custom-hours" class="form-control" placeholder="小时" min="0" max="24" value="0">
+                                <span style="padding: 0 8px; line-height: 38px; color: var(--text-color);">小时</span>
+                                <input type="number" id="daily4h-custom-minutes" class="form-control" placeholder="分钟" min="0" max="59" value="0">
+                                <span style="padding: 0 8px; line-height: 38px; color: var(--text-color);">分钟</span>
+                            </div>
+                            <p class="form-hint" style="margin-top: 8px; color: #ff9800;">⚠️ 注意：自定义时长不能超过每天挂机时长上限</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 搓澡巾功能 -->
+                    <div class="form-group">
+                        <label class="switch-container">
+                            <input type="checkbox" id="daily4h-use-towel" class="switch-input" onchange="toggleDaily4hTowel()">
+                            <span class="switch-slider"></span>
+                            <span class="switch-label">使用搓澡巾重置收益</span>
+                        </label>
+                        <div id="daily4h-towel-config" class="hidden" style="margin-top: 10px; padding: 10px; background: var(--bg-color); border-radius: 6px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">每天使用搓澡巾次数</label>
+                                <input type="number" id="daily4h-towel-count" class="form-control" value="1" min="1" max="6">
+                            </div>
+                            <p class="form-hint" style="margin-top: 8px; color: #ff9800;">⚠️ 搓澡巾功能：每天泡完每日上限时长后使用，重置收益再泡一次</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 六道秘宝功能 -->
+                    <div class="form-group">
+                        <label class="switch-container">
+                            <input type="checkbox" id="daily4h-use-treasure" class="switch-input" onchange="toggleDaily4hTreasure()">
+                            <span class="switch-slider"></span>
+                            <span class="switch-label">5轮回秘宝功能（每日获得额外无极魔丹）</span>
+                        </label>
+                        <div id="daily4h-treasure-config" class="hidden" style="margin-top: 10px; padding: 10px; background: var(--bg-color); border-radius: 6px;">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label class="form-label">每日获得无极魔丹数量</label>
+                                <input type="number" id="daily4h-daily-pills" class="form-control" value="2000" min="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="switch-container">
+                                    <input type="checkbox" id="daily4h-pill-used-today" class="switch-input">
+                                    <span class="switch-slider"></span>
+                                    <span class="switch-label">今日已吃无极魔丹</span>
+                                </label>
+                            </div>
+                            <p class="form-hint" style="margin-top: 8px;">每颗无极魔丹提供0.010000%的战力加成，每天泡完澡后吃</p>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="calculateDaily4h()">开始计算</button>
+                    
+                    <div class="error-message" id="daily4h-error"></div>
+                    
+                    <div class="result-section" id="daily4h-result">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">当前战斗力</div>
+                                <div class="result-value" id="daily4h-result-current">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label" id="daily4h-result-target-label">目标战斗力</div>
+                                <div class="result-value" id="daily4h-result-target">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label" id="daily4h-result-days-label">所需天数</div>
+                                <div class="result-value" id="daily4h-result-days">-</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 详细计算过程 -->
+                        <div class="calc-detail-header" onclick="toggleDetailContent('daily4h-detail-content')">
+                            <span>详细计算过程</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="calc-detail-content" id="daily4h-detail-content"></div>
+                    </div>
+                </div>
+                
+                <!-- 无极魔丹计算 -->
+                <div id="calc-wuji" class="calculator-section">
+                    <div class="form-group">
+                        <label class="form-label">计算模式</label>
+                        <select id="wuji-mode" class="form-control" onchange="toggleWujiMode()">
+                            <option value="target">到达目标战力需要多少无极魔丹</option>
+                            <option value="count">使用指定数量无极魔丹能达到多少战力</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">加成机制</label>
+                        <select id="wuji-mechanism" class="form-control" onchange="toggleWujiMechanism()">
+                            <option value="compound" selected>复利叠加（默认）</option>
+                            <option value="linear">线性叠加</option>
+                        </select>
+                        <div id="wuji-mechanism-desc" style="margin-top: 8px; padding: 10px; background: var(--bg-color); border-radius: 6px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                            <span id="wuji-mechanism-desc-text">📈 <strong>复利叠加</strong>：每颗魔丹在上一颗的基础上再增加 0.010000%，公式为 <code>最终战力 = 当前战力 × (1 + 增长率)^颗数</code>。颗数越多，增幅越大。</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">当前战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="wuji-current-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="wuji-current-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="wuji-target-power-group">
+                        <label class="form-label">目标战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="wuji-target-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="wuji-target-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group hidden" id="wuji-count-group">
+                        <label class="form-label">无极魔丹数量</label>
+                        <input type="number" id="wuji-count" class="form-control" placeholder="输入数量" min="1" value="1000">
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="calculateWuji()">开始计算</button>
+                    
+                    <div class="error-message" id="wuji-error"></div>
+                    
+                    <div class="result-section" id="wuji-result">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">当前战斗力</div>
+                                <div class="result-value" id="wuji-result-current">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label" id="wuji-result-target-label">目标战斗力</div>
+                                <div class="result-value" id="wuji-result-target">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">增长率</div>
+                                <div class="result-value" id="wuji-result-rate">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label" id="wuji-result-count-label">需要无极魔丹</div>
+                                <div class="result-value" id="wuji-result-count">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">增长倍数</div>
+                                <div class="result-value" id="wuji-result-multiplier">-</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 详细计算过程 -->
+                        <div class="calc-detail-header" onclick="toggleDetailContent('wuji-detail-content')">
+                            <span>详细计算过程</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="calc-detail-content" id="wuji-detail-content"></div>
+                    </div>
+                </div>
+                
+                <!-- 轮回秘宝计算 -->
+                <div id="calc-treasure" class="calculator-section">
+                    <div class="form-group">
+                        <label class="form-label">轮回秘宝个数</label>
+                        <input type="number" id="treasure-count" class="form-control" placeholder="输入秘宝个数" min="1" value="2000">
+                        <p class="form-hint">一组轮回秘宝 = 2000个</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">一组(2000个)秘宝保底无极魔丹个数</label>
+                        <input type="number" id="treasure-pills-per-group" class="form-control" placeholder="一组秘宝开出的无极魔丹个数" min="1" value="3000">
+                        <p class="form-hint">默认一组秘宝保底3000个无极魔丹，可根据实际情况修改</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">当前战斗力</label>
+                        <div class="input-row">
+                            <input type="number" id="treasure-current-power" class="form-control" placeholder="输入数值" step="any">
+                            <select id="treasure-current-unit" class="form-control">
+                                <option value="">无单位</option>
+                                <option value="万">万</option>
+                                <option value="亿">亿</option>
+                                <option value="兆">兆</option>
+                                <option value="京">京</option>
+                                <option value="垓">垓</option>
+                                <option value="秭">秭</option>
+                                <option value="穰">穰</option>
+                                <option value="沟">沟</option>
+                                <option value="涧">涧</option>
+                                <option value="正">正</option>
+                                <option value="载">载</option>
+                                <option value="极">极</option>
+                                <option value="恒河沙">恒河沙</option>
+                                <option value="阿僧祇">阿僧祇</option>
+                                <option value="那由它">那由它</option>
+                                <option value="不可思议">不可思议</option>
+                                <option value="无量">无量</option>
+                                <option value="大数">大数</option>
+                                <option value="无敌">无敌</option>
+                                <option value="御天">御天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="calculateTreasure()">开始计算</button>
+                    
+                    <div class="error-message" id="treasure-error"></div>
+                    
+                    <div class="result-section" id="treasure-result">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">秘宝个数</div>
+                                <div class="result-value" id="treasure-result-count">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">完整组数</div>
+                                <div class="result-value" id="treasure-result-groups">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">剩余秘宝</div>
+                                <div class="result-value" id="treasure-result-remainder">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">获得无极魔丹</div>
+                                <div class="result-value" id="treasure-result-pills">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">战力增长倍数</div>
+                                <div class="result-value" id="treasure-result-multiplier">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">当前战斗力</div>
+                                <div class="result-value" id="treasure-result-current">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">吃完后战斗力</div>
+                                <div class="result-value highlight" id="treasure-result-final">-</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 详细计算过程 -->
+                        <div class="calc-detail-header" onclick="toggleDetailContent('treasure-detail-content')">
+                            <span>详细计算过程</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="calc-detail-content" id="treasure-detail-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 三玖吃丹修仙助手 - 版权所有</p>
+            <div class="footer-links">
+                <a href="https://qm.qq.com/q/dVQUyy63Di" target="_blank">QQ群：1105018929</a>
+                <span class="link-separator">|</span>
+                <a href="https://pay.ldxp.cn/shop/7PR9IKI0/2e85aj" target="_blank">点我脚本自助下单</a>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // 常量定义
+        var WUJI_GROWTH_RATE = 0.010000;
+        var POWER_UNITS = ['', '万', '亿', '兆', '京', '垓', '秭', '穰', '沟', '涧', '正', '载', '极', '恒河沙', '阿僧祇', '那由它', '不可思议', '无量', '大数', '无敌', '御天'];
+        var POWER_MULTIPLIERS = {'': 1, '万': 10000, '亿': 100000000, '兆': 1000000000000, '京': 10000000000000000, '垓': 100000000000000000000, '秭': 1000000000000000000000000, '穰': 10000000000000000000000000000, '沟': 100000000000000000000000000000000, '涧': 1000000000000000000000000000000000000, '正': 10000000000000000000000000000000000000000, '载': 100000000000000000000000000000000000000000000, '极': 1000000000000000000000000000000000000000000000000, '恒河沙': 10000000000000000000000000000000000000000000000000000, '阿僧祇': 100000000000000000000000000000000000000000000000000000000, '那由它': 1000000000000000000000000000000000000000000000000000000000000, '不可思议': 10000000000000000000000000000000000000000000000000000000000000000, '无量': 100000000000000000000000000000000000000000000000000000000000000000000, '大数': 1000000000000000000000000000000000000000000000000000000000000000000000000, '无敌': 10000000000000000000000000000000000000000000000000000000000000000000000000000, '御天': 1e100};
+        
+        // 获取距离凌晨的秒数
+        function getSecondsToMidnight() {
+            var now = new Date();
+            var tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            return Math.floor((tomorrow - now) / 1000);
+        }
+        
+        // 获取天赋配置
+        function getTalentConfig(talentLevel) {
+            var level = parseInt(talentLevel) || 0;
+            var baseRates = [0.02, 0.01, 0.005, 0.001];
+            var increments = [0.002, 0.001, 0.0005, 0.0001];
+            var rates = baseRates.map(function(base, i) {
+                return Math.round((base + level * increments[i]) * 1000000) / 1000000;
+            });
+            return {
+                rates: rates,
+                timeRanges: [3600, 7200, 14400, 86400],
+                talentLevel: level
+            };
+        }
+        
+        // 获取天赋等级名称
+        function getTalentLevelName(talentLevel) {
+            var level = parseInt(talentLevel) || 0;
+            if (level === 0) return "0级（普通天赋）";
+            if (level === 10) return "10级天赋（满级）";
+            return level + "级天赋";
+        }
+        
+        // 根据已挂机时长获取当前所在阶段索引
+        function getCurrentStageIndex(hangTimeHours) {
+            if (hangTimeHours < 1) return 0;
+            if (hangTimeHours < 2) return 1;
+            if (hangTimeHours < 4) return 2;
+            return 3;
+        }
+        
+        // 计算在某个阶段挂机指定秒数后的战力（复利算法）
+        function calculatePowerInStage(currentPower, ratePercent, seconds) {
+            var rate = ratePercent / 100;
+            var cycles = seconds / 5;
+            var currentPowerNum = typeof currentPower === 'string' ? parseFloat(currentPower) : currentPower;
+            var log10Result = Math.log10(currentPowerNum) + cycles * Math.log10(1 + rate);
+            if (log10Result >= 299) return Math.pow(10, 299);
+            return currentPowerNum * Math.pow(1 + rate, cycles);
+        }
+        
+        // 安全乘法：防止战力溢出
+        function safePowerMultiply(power, multiplier) {
+            var log10Result = Math.log10(power) + Math.log10(multiplier);
+            if (log10Result >= 299) return Math.pow(10, 299);
+            var result = power * multiplier;
+            return isFinite(result) ? result : Math.pow(10, 299);
+        }
+        
+        // 计算从当前战力到目标战力在某个阶段需要的秒数
+        function calculateTimeInStage(currentPower, targetPower, ratePercent) {
+            var rate = ratePercent / 100;
+            var currentPowerNum = typeof currentPower === 'string' ? parseFloat(currentPower) : currentPower;
+            var targetPowerNum = typeof targetPower === 'string' ? parseFloat(targetPower) : targetPower;
+            if (targetPowerNum <= currentPowerNum) return 0;
+            var powerRatio = targetPowerNum / currentPowerNum;
+            var cycles = Math.log(powerRatio) / Math.log(1 + rate);
+            var seconds = cycles * 5;
+            if (!isFinite(seconds)) throw new Error("计算出现数学错误，请检查输入参数");
+            return seconds;
+        }
+        
+        // 格式化时间
+        function formatTime(totalSeconds) {
+            if (totalSeconds < 0) totalSeconds = 0;
+            var days = Math.floor(totalSeconds / 86400);
+            var hours = Math.floor((totalSeconds % 86400) / 3600);
+            var minutes = Math.floor((totalSeconds % 3600) / 60);
+            var seconds = Math.floor(totalSeconds % 60);
+            var result = "";
+            if (days > 0) result += days + "天";
+            if (hours > 0 || days > 0) result += hours + "小时";
+            if (minutes > 0 || hours > 0 || days > 0) result += minutes + "分钟";
+            result += seconds + "秒";
+            return result;
+        }
+        
+        // 格式化战斗力显示
+        function formatPowerWithUnit(power, userUnit) {
+            if (power === 0) return "0.00";
+            var powerNum = typeof power === 'string' ? parseFloat(power) : power;
+            if (isNaN(powerNum)) return "0.00";
+            if (!isFinite(powerNum) || powerNum >= Math.pow(10, 299)) return '御天9.99E+299';
+            
+            var powerLog10 = Math.log10(powerNum);
+            
+            // 御天：>= 10^100
+            if (powerLog10 >= 100) {
+                var exp = Math.floor(powerLog10);
+                var mantissa = Math.pow(10, powerLog10 - exp);
+                var m100 = Math.floor(mantissa * 100 + 1e-9);
+                return '御天' + Math.floor(m100 / 100) + '.' + (m100 % 100 < 10 ? '0' + m100 % 100 : m100 % 100) + 'E+' + exp;
+            }
+            
+            // 无敌：>= 10^76
+            if (powerLog10 >= 76) {
+                var exp = Math.floor(powerLog10);
+                var mantissa = Math.pow(10, powerLog10 - exp);
+                var m100 = Math.floor(mantissa * 100 + 1e-9);
+                return '无敌' + Math.floor(m100 / 100) + '.' + (m100 % 100 < 10 ? '0' + m100 % 100 : m100 % 100) + 'E+' + exp;
+            }
+            
+            // 普通单位
+            for (var i = POWER_UNITS.length - 1; i >= 0; i--) {
+                var unit = POWER_UNITS[i];
+                if (!unit || unit === '无敌' || unit === '御天') continue;
+                var multiplier = POWER_MULTIPLIERS[unit];
+                if (powerNum >= multiplier) {
+                    var result = powerNum / multiplier;
+                    var scaled = Math.floor(result * 100 + 1e-9);
+                    return Math.floor(scaled / 100) + '.' + (scaled % 100 < 10 ? '0' + scaled % 100 : scaled % 100) + unit;
+                }
+            }
+            
+            var scaled = Math.floor(powerNum * 100 + 1e-9);
+            return Math.floor(scaled / 100) + '.' + (scaled % 100 < 10 ? '0' + scaled % 100 : scaled % 100);
+        }
+        
+        // 获取输入值
+        function getInputValue(id) {
+            var el = document.getElementById(id);
+            if (!el) return null;
+            var inputValue = el.value.trim();
+            if (inputValue.match(/^[+-]?\d+(?:\.\d*)?[eE][+-]?\d+$/)) return inputValue;
+            var val = parseFloat(inputValue);
+            return isNaN(val) ? null : val;
+        }
+        
+        // 获取带单位的战斗力值
+        function getPowerWithUnit(powerId, unitId) {
+            var basePower = getInputValue(powerId);
+            if (basePower === null) return null;
+            var unitEl = document.getElementById(unitId);
+            var unit = unitEl ? unitEl.value : "";
+            var multiplier = POWER_MULTIPLIERS[unit] || 1;
+            return {
+                value: typeof basePower === 'string' ? parseFloat(basePower) : basePower * multiplier,
+                unit: unit
+            };
+        }
+        
+        // 获取已挂机时长（小时）
+        function getHangTimeHours(selectId, customInputId) {
+            var selectEl = document.getElementById(selectId);
+            var value = selectEl ? selectEl.value : '0-1';
+            if (value === 'custom') {
+                var customEl = document.getElementById(customInputId);
+                var hours = parseFloat(customEl ? customEl.value : 0) || 0;
+                return Math.round(hours * 100) / 100;
+            }
+            switch (value) {
+                case '0-1': return 0;
+                case '1-2': return 1;
+                case '2-4': return 2;
+                case '4-24': return 4;
+                default: return 0;
+            }
+        }
+        
+        // 切换已挂机时长的自定义输入
+        function toggleHangTimeCustom(selectId, wrapperId) {
+            var selectEl = document.getElementById(selectId);
+            var wrapperEl = document.getElementById(wrapperId);
+            if (selectEl.value === 'custom') {
+                wrapperEl.classList.add('show');
+            } else {
+                wrapperEl.classList.remove('show');
+            }
+        }
+        
+        // 切换计算器
+        function switchCalculator() {
+            var type = document.getElementById('calc-type').value;
+            var sections = document.querySelectorAll('.calculator-section');
+            sections.forEach(function(section) { section.classList.remove('active'); });
+            var activeSection = document.getElementById('calc-' + type);
+            if (activeSection) activeSection.classList.add('active');
+            
+            var incomeTableCard = document.getElementById('income-table-card');
+            if (incomeTableCard) {
+                incomeTableCard.style.display = (type === 'pool' || type === 'daily4h') ? 'block' : 'none';
+            }
+        }
+        
+        // 切换详细计算过程显示
+        function toggleDetailContent(id) {
+            var content = document.getElementById(id);
+            if (content) content.classList.toggle('show');
+        }
+        
+        // 切换收益表显示
+        function toggleIncomeTable(header) {
+            var content = document.getElementById('income-table-content');
+            if (content) content.classList.toggle('show');
+        }
+        
+        // ========== 挂机池计算 ==========
+        function togglePoolMode() {
+            var mode = document.getElementById('pool-mode').value;
+            document.getElementById('pool-target-power-group').classList.toggle('hidden', mode !== 'power');
+            document.getElementById('pool-target-time-group').classList.toggle('hidden', mode !== 'time');
+        }
+        
+        function togglePoolTowel() {
+            document.getElementById('pool-towel-config').classList.toggle('hidden', !document.getElementById('pool-use-towel').checked);
+        }
+        
+        function togglePoolTreasure() {
+            document.getElementById('pool-treasure-config').classList.toggle('hidden', !document.getElementById('pool-use-treasure').checked);
+        }
+        
+        function calculatePool() {
+            var errorEl = document.getElementById('pool-error');
+            var resultEl = document.getElementById('pool-result');
+            errorEl.style.display = 'none';
+            
+            try {
+                var mode = document.getElementById('pool-mode').value;
+                var currentPowerObj = getPowerWithUnit('pool-current-power', 'pool-current-unit');
+                var talentLevel = document.getElementById('pool-talent').value;
+                var hangTime = getHangTimeHours('pool-hang-time', 'pool-custom-time');
+                
+                var useTowel = document.getElementById('pool-use-towel').checked;
+                var towelFirstTime = parseFloat(document.getElementById('pool-towel-first-time').value) || 4;
+                var towelCount = parseInt(document.getElementById('pool-towel-count').value) || 1;
+                var towelUseSeconds = towelFirstTime * 3600;
+                
+                var useTreasure = document.getElementById('pool-use-treasure').checked;
+                var dailyPills = useTreasure ? (parseInt(document.getElementById('pool-daily-pills').value) || 0) : 0;
+                var pillUsedTodayAlready = useTreasure && document.getElementById('pool-pill-used-today').checked;
+                
+                if (!currentPowerObj || currentPowerObj.value <= 0) throw new Error('请输入有效的当前战斗力');
+                
+                var config = getTalentConfig(talentLevel);
+                var startStageIndex = getCurrentStageIndex(hangTime);
+                var currentRate = config.rates[startStageIndex];
+                var stageNames = ["0-1小时", "1-2小时", "2-4小时", "4-24小时"];
+                
+                var logs = [];
+                logs.push('📊 <strong>开始计算（挂机池模式）</strong>');
+                logs.push('起始战力: <strong>' + formatPowerWithUnit(currentPowerObj.value, currentPowerObj.unit) + '</strong>');
+                logs.push('天赋等级: <strong>' + getTalentLevelName(talentLevel) + '</strong>');
+                logs.push('当前阶段: <strong>' + stageNames[startStageIndex] + '</strong> (收益率: ' + currentRate + '%/5秒)');
+                logs.push('距离凌晨: <strong>' + formatTime(getSecondsToMidnight()) + '</strong>');
+                if (useTowel) logs.push('🧴 搓澡巾: 计划使用 <strong>' + towelCount + '</strong> 次');
+                if (useTreasure && dailyPills > 0) logs.push('💎 5轮回秘宝: 每日获得 <strong>' + dailyPills.toLocaleString() + '</strong> 颗无极魔丹');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                
+                var targetPowerObj, totalSeconds, finalPower;
+                
+                if (mode === 'power') {
+                    targetPowerObj = getPowerWithUnit('pool-target-power', 'pool-target-unit');
+                    if (!targetPowerObj || targetPowerObj.value <= currentPowerObj.value) throw new Error('目标战斗力必须大于当前战斗力');
+                    logs.push('目标战力: <strong>' + formatPowerWithUnit(targetPowerObj.value, targetPowerObj.unit) + '</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    
+                    var result = calculatePoolToTarget(currentPowerObj.value, targetPowerObj.value, config, startStageIndex, useTowel, towelUseSeconds, towelCount, dailyPills, hangTime, pillUsedTodayAlready, currentPowerObj.unit);
+                    totalSeconds = result.totalSeconds;
+                    finalPower = result.finalPower;
+                    logs = logs.concat(result.logs);
+                    
+                    document.getElementById('pool-result-target-label').textContent = '目标战斗力';
+                    document.getElementById('pool-time-result').classList.remove('hidden');
+                } else {
+                    var targetTimeStr = document.getElementById('pool-target-time').value;
+                    if (!targetTimeStr) throw new Error('请选择目标时间');
+                    var targetTime = new Date(targetTimeStr);
+                    var now = new Date();
+                    totalSeconds = (targetTime - now) / 1000;
+                    if (totalSeconds <= 0) throw new Error('目标时间必须在当前时间之后');
+                    
+                    logs.push('目标时间: <strong>' + targetTime.toLocaleString('zh-CN') + '</strong>');
+                    logs.push('挂机时长: <strong>' + formatTime(totalSeconds) + '</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    
+                    var result = calculatePoolByTime(currentPowerObj.value, totalSeconds, config, startStageIndex, useTowel, towelUseSeconds, towelCount, dailyPills, hangTime, pillUsedTodayAlready, currentPowerObj.unit);
+                    finalPower = result.finalPower;
+                    logs = logs.concat(result.logs);
+                    targetPowerObj = { value: finalPower, unit: currentPowerObj.unit };
+                    
+                    document.getElementById('pool-result-target-label').textContent = '到达战力';
+                    document.getElementById('pool-time-result').classList.add('hidden');
+                }
+                
+                document.getElementById('pool-result-current').textContent = formatPowerWithUnit(currentPowerObj.value, currentPowerObj.unit);
+                document.getElementById('pool-result-target').textContent = formatPowerWithUnit(targetPowerObj.value, targetPowerObj.unit);
+                document.getElementById('pool-result-rate').textContent = currentRate + '%/5秒';
+                document.getElementById('pool-result-time').textContent = formatTime(totalSeconds);
+                
+                var arrivalTime = new Date(Date.now() + totalSeconds * 1000);
+                document.getElementById('pool-result-arrival').textContent = arrivalTime.toLocaleString('zh-CN');
+                
+                document.getElementById('pool-detail-content').innerHTML = logs.join('<br>');
+                resultEl.style.display = 'block';
+                resultEl.scrollIntoView({behavior: 'smooth'});
+                
+            } catch (e) {
+                errorEl.textContent = e.message;
+                errorEl.style.display = 'block';
+            }
+        }
+        
+        // 挂机池计算：目标战力模式
+        function calculatePoolToTarget(currentPower, targetPower, config, startStageIndex, useTowel, towelUseSeconds, towelCount, dailyPills, hangTime, pillUsedTodayAlready, userUnit) {
+            var power = typeof currentPower === 'string' ? parseFloat(currentPower) : currentPower;
+            var targetPowerNum = typeof targetPower === 'string' ? parseFloat(targetPower) : targetPower;
+            var totalSeconds = 0;
+            var currentStageIndex = startStageIndex;
+            var secondsToMidnight = getSecondsToMidnight();
+            var logs = [];
+            var stageNames = ["0-1小时", "1-2小时", "2-4小时", "4-24小时"];
+            var towelsUsed = 0;
+            var iterations = 0;
+            var maxIterations = 10000;
+            var firstMidnight = true;
+            var dailyBonusMultiplier = dailyPills > 0 ? Math.pow(1 + WUJI_GROWTH_RATE / 100, dailyPills) : 1;
+            var totalPillsUsed = 0;
+            
+            var hangTimeSeconds = (hangTime || 0) * 3600;
+            var remainingSecondsInStage = config.timeRanges[currentStageIndex] - hangTimeSeconds;
+            
+            var towelSchedule = [];
+            if (useTowel) {
+                for (var i = 0; i < towelCount; i++) {
+                    towelSchedule.push(Math.max(0, towelUseSeconds - hangTimeSeconds) + i * 14400);
+                }
+            }
+            
+            while (power < targetPowerNum && iterations < maxIterations) {
+                iterations++;
+                var currentRate = config.rates[currentStageIndex];
+                var powerBefore = power;
+                
+                if (useTowel && towelsUsed < towelCount && totalSeconds >= towelSchedule[towelsUsed]) {
+                    towelsUsed++;
+                    currentStageIndex = 0;
+                    remainingSecondsInStage = config.timeRanges[0];
+                    logs.push('🧴 <strong style="color: #FF9500;">使用第' + towelsUsed + '个搓澡巾！收益重置到最高档 (' + config.rates[0] + '%/5秒)</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px solid #FF9500; margin: 10px 0;">');
+                    continue;
+                }
+                
+                var timeNeeded = calculateTimeInStage(power, targetPowerNum, currentRate);
+                var availableTime = Math.min(remainingSecondsInStage, secondsToMidnight);
+                
+                if (useTowel && towelsUsed < towelCount) {
+                    var nextTowelTime = towelSchedule[towelsUsed];
+                    var secondsUntilNextTowel = nextTowelTime - totalSeconds;
+                    if (secondsUntilNextTowel > 0) availableTime = Math.min(availableTime, secondsUntilNextTowel);
+                }
+                
+                if (timeNeeded <= availableTime) {
+                    totalSeconds += timeNeeded;
+                    power = calculatePowerInStage(power, currentRate, timeNeeded);
+                    logs.push('🎯 <strong>第' + iterations + '步 - 达到目标！</strong>');
+                    logs.push('阶段: ' + stageNames[currentStageIndex] + ' | 收益率: <strong>' + currentRate + '%/5秒</strong>');
+                    logs.push('战力: ' + formatPowerWithUnit(powerBefore, userUnit) + ' → <span style="color: #28a745;"><strong>' + formatPowerWithUnit(power, userUnit) + '</strong></span>');
+                    logs.push('用时: ' + formatTime(timeNeeded));
+                    break;
+                }
+                
+                power = calculatePowerInStage(power, currentRate, availableTime);
+                totalSeconds += availableTime;
+                secondsToMidnight -= availableTime;
+                remainingSecondsInStage -= availableTime;
+                
+                logs.push('⏱️ <strong>第' + iterations + '步</strong>');
+                logs.push('阶段: ' + stageNames[currentStageIndex] + ' | 收益率: <strong>' + currentRate + '%/5秒</strong>');
+                logs.push('战力: ' + formatPowerWithUnit(powerBefore, userUnit) + ' → ' + formatPowerWithUnit(power, userUnit));
+                logs.push('增长: <span style="color: #28a745;">' + formatPowerWithUnit(power - powerBefore, userUnit) + '</span> | 用时: ' + formatTime(availableTime));
+                
+                if (secondsToMidnight <= 0) {
+                    if (dailyPills > 0) {
+                        if (firstMidnight && pillUsedTodayAlready) {
+                            logs.push('💎 今日已吃过无极魔丹，跳过本次结算');
+                        } else {
+                            var powerBeforePill = power;
+                            power = safePowerMultiply(power, dailyBonusMultiplier);
+                            totalPillsUsed += dailyPills;
+                            logs.push('💎 <strong style="color: #FFD700;">凌晨结算，食用无极魔丹</strong>: ' + formatPowerWithUnit(powerBeforePill, userUnit) + ' → ' + formatPowerWithUnit(power, userUnit));
+                        }
+                    }
+                    firstMidnight = false;
+                    currentStageIndex = 0;
+                    secondsToMidnight = 86400;
+                    remainingSecondsInStage = config.timeRanges[0];
+                    logs.push('🌅 <strong style="color: #ff6b6b;">到达凌晨！收益自动重置到最高档 (' + config.rates[0] + '%/5秒)</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                } else if (remainingSecondsInStage <= 0) {
+                    if (currentStageIndex < config.rates.length - 1) {
+                        currentStageIndex++;
+                        remainingSecondsInStage = config.timeRanges[currentStageIndex] - config.timeRanges[currentStageIndex - 1];
+                        logs.push('⬇️ 收益降低到 <strong>' + config.rates[currentStageIndex] + '%/5秒</strong> (' + stageNames[currentStageIndex] + ')');
+                        logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    } else {
+                        remainingSecondsInStage = secondsToMidnight;
+                    }
+                }
+            }
+            
+            logs.push('<hr style="border: none; border-top: 1px solid #ddd; margin: 10px 0;">');
+            logs.push('✅ <strong>计算完成！</strong>');
+            logs.push('总用时: <strong>' + formatTime(totalSeconds) + '</strong> | 计算步数: ' + iterations);
+            logs.push('最终战力: <strong style="color: #28a745;">' + formatPowerWithUnit(power, userUnit) + '</strong>');
+            if (useTowel) logs.push('🧴 使用搓澡巾: <strong>' + towelsUsed + '/' + towelCount + '</strong> 个');
+            if (dailyPills > 0) logs.push('💎 消耗无极魔丹: <strong>' + totalPillsUsed.toLocaleString() + '</strong> 颗');
+            
+            return { totalSeconds: totalSeconds, finalPower: power, logs: logs };
+        }
+        
+        // 挂机池计算：指定时间模式
+        function calculatePoolByTime(currentPower, totalSeconds, config, startStageIndex, useTowel, towelUseSeconds, towelCount, dailyPills, hangTime, pillUsedTodayAlready, userUnit) {
+            var power = typeof currentPower === 'string' ? parseFloat(currentPower) : currentPower;
+            var remainingSeconds = totalSeconds;
+            var currentStageIndex = startStageIndex;
+            var secondsToMidnight = getSecondsToMidnight();
+            var logs = [];
+            var stageNames = ["0-1小时", "1-2小时", "2-4小时", "4-24小时"];
+            var towelsUsed = 0;
+            var elapsedSeconds = 0;
+            var iterations = 0;
+            var dailyBonusMultiplier = dailyPills > 0 ? Math.pow(1 + WUJI_GROWTH_RATE / 100, dailyPills) : 1;
+            var totalPillsUsed = 0;
+            var firstMidnight = true;
+            
+            var hangTimeSeconds = (hangTime || 0) * 3600;
+            var remainingSecondsInStage = config.timeRanges[currentStageIndex] - hangTimeSeconds;
+            
+            var towelSchedule = [];
+            if (useTowel) {
+                for (var i = 0; i < towelCount; i++) {
+                    towelSchedule.push(Math.max(0, towelUseSeconds - hangTimeSeconds) + i * 14400);
+                }
+            }
+            
+            while (remainingSeconds > 0 && iterations < 10000) {
+                iterations++;
+                var currentRate = config.rates[currentStageIndex];
+                var powerBefore = power;
+                
+                if (useTowel && towelsUsed < towelCount && elapsedSeconds >= towelSchedule[towelsUsed]) {
+                    towelsUsed++;
+                    currentStageIndex = 0;
+                    remainingSecondsInStage = config.timeRanges[0];
+                    logs.push('🧴 <strong style="color: #FF9500;">使用第' + towelsUsed + '个搓澡巾！收益重置到最高档 (' + config.rates[0] + '%/5秒)</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px solid #FF9500; margin: 10px 0;">');
+                    continue;
+                }
+                
+                var timeInThisPhase = Math.min(remainingSecondsInStage, secondsToMidnight, remainingSeconds);
+                if (useTowel && towelsUsed < towelCount) {
+                    var secondsUntilNextTowel = towelSchedule[towelsUsed] - elapsedSeconds;
+                    if (secondsUntilNextTowel > 0) timeInThisPhase = Math.min(timeInThisPhase, secondsUntilNextTowel);
+                }
+                
+                power = calculatePowerInStage(power, currentRate, timeInThisPhase);
+                remainingSeconds -= timeInThisPhase;
+                secondsToMidnight -= timeInThisPhase;
+                elapsedSeconds += timeInThisPhase;
+                remainingSecondsInStage -= timeInThisPhase;
+                
+                logs.push('⏱️ <strong>第' + iterations + '步</strong>');
+                logs.push('阶段: ' + stageNames[currentStageIndex] + ' | 收益率: <strong>' + currentRate + '%/5秒</strong>');
+                logs.push('战力: ' + formatPowerWithUnit(powerBefore, userUnit) + ' → ' + formatPowerWithUnit(power, userUnit));
+                logs.push('增长: <span style="color: #28a745;">' + formatPowerWithUnit(power - powerBefore, userUnit) + '</span> | 用时: ' + formatTime(timeInThisPhase));
+                
+                if (remainingSeconds <= 0) break;
+                
+                if (secondsToMidnight <= 0) {
+                    if (dailyPills > 0) {
+                        if (firstMidnight && pillUsedTodayAlready) {
+                            logs.push('💎 今日已吃过无极魔丹，跳过本次结算');
+                        } else {
+                            var powerBeforePill = power;
+                            power = safePowerMultiply(power, dailyBonusMultiplier);
+                            totalPillsUsed += dailyPills;
+                            logs.push('💎 <strong style="color: #FFD700;">凌晨结算，食用无极魔丹</strong>: ' + formatPowerWithUnit(powerBeforePill, userUnit) + ' → ' + formatPowerWithUnit(power, userUnit));
+                        }
+                    }
+                    firstMidnight = false;
+                    currentStageIndex = 0;
+                    secondsToMidnight = 86400;
+                    remainingSecondsInStage = config.timeRanges[0];
+                    logs.push('🌅 <strong style="color: #ff6b6b;">到达凌晨！收益自动重置到最高档 (' + config.rates[0] + '%/5秒)</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                } else if (remainingSecondsInStage <= 0) {
+                    if (currentStageIndex < config.rates.length - 1) {
+                        currentStageIndex++;
+                        remainingSecondsInStage = config.timeRanges[currentStageIndex] - config.timeRanges[currentStageIndex - 1];
+                        logs.push('⬇️ 收益降低到 <strong>' + config.rates[currentStageIndex] + '%/5秒</strong> (' + stageNames[currentStageIndex] + ')');
+                        logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    } else {
+                        remainingSecondsInStage = secondsToMidnight;
+                    }
+                }
+            }
+            
+            logs.push('<hr style="border: none; border-top: 1px solid #ddd; margin: 10px 0;">');
+            logs.push('✅ <strong>计算完成！</strong>');
+            logs.push('最终战力: <strong style="color: #28a745;">' + formatPowerWithUnit(power, userUnit) + '</strong>');
+            logs.push('总增长: <strong style="color: #28a745;">' + formatPowerWithUnit(power - currentPower, userUnit) + '</strong>');
+            if (useTowel) logs.push('🧴 使用搓澡巾: <strong>' + towelsUsed + '/' + towelCount + '</strong> 个');
+            if (dailyPills > 0) logs.push('💎 消耗无极魔丹: <strong>' + totalPillsUsed.toLocaleString() + '</strong> 颗');
+            
+            return { finalPower: power, logs: logs };
+        }
+        
+        // ========== 自定义泡澡计算 ==========
+        function toggleDaily4hMode() {
+            var mode = document.getElementById('daily4h-mode').value;
+            document.getElementById('daily4h-target-power-group').classList.toggle('hidden', mode !== 'power');
+            document.getElementById('daily4h-days-group').classList.toggle('hidden', mode !== 'time');
+        }
+        
+        function toggleDaily4hTowel() {
+            document.getElementById('daily4h-towel-config').classList.toggle('hidden', !document.getElementById('daily4h-use-towel').checked);
+        }
+        
+        function toggleDaily4hTreasure() {
+            document.getElementById('daily4h-treasure-config').classList.toggle('hidden', !document.getElementById('daily4h-use-treasure').checked);
+        }
+        
+        function toggleDaily4hCustomTime() {
+            document.getElementById('daily4h-custom-time-group').classList.toggle('hidden', document.getElementById('daily4h-hang-time').value !== 'custom');
+        }
+        
+        function getDailyStageSeconds(dailyHours) {
+            var dailySeconds = dailyHours * 3600;
+            var stageEnds = [3600, 7200, 14400, 86400];
+            var stageStarts = [0, 3600, 7200, 14400];
+            var durations = [];
+            for (var i = 0; i < 4; i++) {
+                durations.push(Math.max(0, Math.min(dailySeconds, stageEnds[i]) - stageStarts[i]));
+            }
+            return durations;
+        }
+        
+        function calculateDaily4h() {
+            var errorEl = document.getElementById('daily4h-error');
+            var resultEl = document.getElementById('daily4h-result');
+            errorEl.style.display = 'none';
+            
+            try {
+                var mode = document.getElementById('daily4h-mode').value;
+                var dailyHours = parseFloat(document.getElementById('daily4h-daily-hours').value) || 4;
+                dailyHours = Math.min(24, Math.max(1, Math.round(dailyHours * 100) / 100));
+                
+                var currentPower = getPowerWithUnit('daily4h-current-power', 'daily4h-current-unit');
+                var talentLevel = document.getElementById('daily4h-talent').value;
+                var hangTimeValue = document.getElementById('daily4h-hang-time').value;
+                
+                var useTowel = document.getElementById('daily4h-use-towel').checked;
+                var towelCount = useTowel ? (parseInt(document.getElementById('daily4h-towel-count').value) || 1) : 0;
+                var useTreasure = document.getElementById('daily4h-use-treasure').checked;
+                var dailyPills = useTreasure ? (parseInt(document.getElementById('daily4h-daily-pills').value) || 0) : 0;
+                var pillUsedTodayAlready = useTreasure && document.getElementById('daily4h-pill-used-today').checked;
+                
+                if (!currentPower || currentPower.value <= 0) throw new Error('请输入有效的当前战斗力');
+                
+                var config = getTalentConfig(talentLevel);
+                var stageNames = ['0-1小时', '1-2小时', '2-4小时', '4-24小时'];
+                var bathsPerDay = 1 + towelCount;
+                var dailyBonusMultiplier = dailyPills > 0 ? Math.pow(1 + WUJI_GROWTH_RATE / 100, dailyPills) : 1;
+                
+                // 获取当前阶段
+                var startStageIndex = 0;
+                var remainingSeconds = dailyHours * 3600;
+                if (hangTimeValue === 'custom') {
+                    var h = parseInt(document.getElementById('daily4h-custom-hours').value) || 0;
+                    var m = parseInt(document.getElementById('daily4h-custom-minutes').value) || 0;
+                    var totalMinutes = h * 60 + m;
+                    if (totalMinutes >= dailyHours * 60) startStageIndex = 4;
+                    else if (totalMinutes >= 240) startStageIndex = 3;
+                    else if (totalMinutes >= 120) startStageIndex = 2;
+                    else if (totalMinutes >= 60) startStageIndex = 1;
+                } else if (hangTimeValue === 'full') {
+                    startStageIndex = 4;
+                } else {
+                    startStageIndex = parseInt(hangTimeValue) || 0;
+                }
+                
+                var logs = [];
+                logs.push('📊 <strong>开始计算（自定义泡澡模式）</strong>');
+                logs.push('起始战力: <strong>' + formatPowerWithUnit(currentPower.value, currentPower.unit) + '</strong>');
+                logs.push('每天挂机时长: <strong>' + dailyHours.toFixed(2) + ' 小时</strong>');
+                logs.push('天赋等级: <strong>' + getTalentLevelName(talentLevel) + '</strong>');
+                if (towelCount > 0) logs.push('🧴 搓澡巾: 每天使用 <strong>' + towelCount + '</strong> 次');
+                if (dailyPills > 0) logs.push('💎 5轮回秘宝: 每日 <strong>' + dailyPills + '</strong> 颗无极魔丹');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                
+                var power = currentPower.value;
+                var totalDays = 0;
+                var totalTowelsUsed = 0;
+                var totalPillsUsed = 0;
+                var iterations = 0;
+                var stageSeconds = getDailyStageSeconds(dailyHours);
+                
+                if (mode === 'power') {
+                    var targetPower = getPowerWithUnit('daily4h-target-power', 'daily4h-target-unit');
+                    if (!targetPower || targetPower.value <= currentPower.value) throw new Error('目标战斗力必须大于当前战斗力');
+                    
+                    logs.push('目标战力: <strong>' + formatPowerWithUnit(targetPower.value, targetPower.unit) + '</strong>');
+                    logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    
+                    while (power < targetPower.value && totalDays < 10000) {
+                        totalDays++;
+                        logs.push('🌅 <strong>第' + totalDays + '天开始</strong>');
+                        logs.push('当前战力: <strong>' + formatPowerWithUnit(power, currentPower.unit) + '</strong>');
+                        
+                        var dayStageIndex = (totalDays === 1) ? startStageIndex : 0;
+                        
+                        for (var bath = 0; bath < bathsPerDay; bath++) {
+                            if (power >= targetPower.value) break;
+                            if (bath === 0 && totalDays === 1 && dayStageIndex >= 4) {
+                                logs.push('⏹️ 今日已达挂机上限，无收益');
+                                break;
+                            }
+                            
+                            if (bath > 0) {
+                                logs.push('🧴 <strong style="color: #FF9500;">使用搓澡巾！收益重置到最高档 (' + config.rates[0] + '%/5秒)</strong>');
+                                dayStageIndex = 0;
+                                totalTowelsUsed++;
+                            }
+                            
+                            while (dayStageIndex < 4 && power < targetPower.value) {
+                                var stageDuration = stageSeconds[dayStageIndex];
+                                if (stageDuration <= 0) { dayStageIndex++; continue; }
+                                
+                                iterations++;
+                                var powerBefore = power;
+                                var currentRate = config.rates[dayStageIndex];
+                                var stageTime = stageDuration;
+                                
+                                var timeNeeded = calculateTimeInStage(power, targetPower.value, currentRate);
+                                if (timeNeeded <= stageTime) {
+                                    power = calculatePowerInStage(power, currentRate, timeNeeded);
+                                    logs.push('🎯 <strong>第' + iterations + '步 - 达到目标！</strong>');
+                                    logs.push('阶段: ' + stageNames[dayStageIndex] + ' | 收益率: <strong>' + currentRate + '%/5秒</strong>');
+                                    logs.push('战力: ' + formatPowerWithUnit(powerBefore, currentPower.unit) + ' → <span style="color: #28a745;"><strong>' + formatPowerWithUnit(power, currentPower.unit) + '</strong></span>');
+                                    logs.push('用时: ' + formatTime(timeNeeded));
+                                    break;
+                                } else {
+                                    power = calculatePowerInStage(power, currentRate, stageTime);
+                                    logs.push('⏱️ <strong>第' + iterations + '步</strong>');
+                                    logs.push('阶段: ' + stageNames[dayStageIndex] + ' | 收益率: <strong>' + currentRate + '%/5秒</strong>');
+                                    logs.push('战力: ' + formatPowerWithUnit(powerBefore, currentPower.unit) + ' → ' + formatPowerWithUnit(power, currentPower.unit));
+                                    logs.push('增长: <span style="color: #28a745;">' + formatPowerWithUnit(power - powerBefore, currentPower.unit) + '</span> | 用时: ' + formatTime(stageTime));
+                                }
+                                
+                                dayStageIndex++;
+                                if (dayStageIndex < 4 && stageSeconds[dayStageIndex] > 0 && power < targetPower.value) {
+                                    logs.push('⬇️ 收益降低到 <strong>' + config.rates[dayStageIndex] + '%/5秒</strong> (' + stageNames[dayStageIndex] + ')');
+                                }
+                            }
+                        }
+                        
+                        if (dailyPills > 0 && power < targetPower.value) {
+                            if (totalDays === 1 && pillUsedTodayAlready) {
+                                logs.push('💎 今日已吃过无极魔丹，跳过本次结算');
+                            } else {
+                                var beforePillPower = power;
+                                power = safePowerMultiply(power, dailyBonusMultiplier);
+                                totalPillsUsed += dailyPills;
+                                logs.push('💎 <strong style="color: #FFD700;">今日挂机结束，食用无极魔丹</strong>');
+                                logs.push('💎 获得' + dailyPills + '颗，战力: ' + formatPowerWithUnit(beforePillPower, currentPower.unit) + ' → ' + formatPowerWithUnit(power, currentPower.unit));
+                            }
+                        }
+                        
+                        logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                        if (power >= targetPower.value) break;
+                    }
+                    
+                    document.getElementById('daily4h-result-target-label').textContent = '目标战斗力';
+                    document.getElementById('daily4h-result-target').textContent = formatPowerWithUnit(targetPower.value, targetPower.unit);
+                    document.getElementById('daily4h-result-days-label').textContent = '所需天数';
+                    document.getElementById('daily4h-result-days').textContent = totalDays + ' 天';
+                    
+                } else {
+                    var days = parseInt(document.getElementById('daily4h-days').value) || 7;
+                    if (days <= 0) throw new Error('天数必须大于0');
+                    
+                    logs.push('挂机天数: <strong>' + days + '</strong> 天');
+                    logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    
+                    for (var day = 1; day <= days; day++) {
+                        logs.push('🌅 <strong>第' + day + '天开始</strong>');
+                        
+                        var dayStageIndex = (day === 1) ? startStageIndex : 0;
+                        
+                        for (var bath = 0; bath < bathsPerDay; bath++) {
+                            if (bath === 0 && day === 1 && dayStageIndex >= 4) {
+                                logs.push('⏹️ 今日已达挂机上限，无收益');
+                                break;
+                            }
+                            
+                            if (bath > 0) {
+                                logs.push('🧴 <strong style="color: #FF9500;">使用搓澡巾！收益重置到最高档 (' + config.rates[0] + '%/5秒)</strong>');
+                                dayStageIndex = 0;
+                                totalTowelsUsed++;
+                            }
+                            
+                            while (dayStageIndex < 4) {
+                                var stageDuration = stageSeconds[dayStageIndex];
+                                if (stageDuration <= 0) { dayStageIndex++; continue; }
+                                
+                                iterations++;
+                                var powerBefore = power;
+                                var currentRate = config.rates[dayStageIndex];
+                                
+                                power = calculatePowerInStage(power, currentRate, stageDuration);
+                                logs.push('⏱️ <strong>第' + iterations + '步</strong>');
+                                logs.push('阶段: ' + stageNames[dayStageIndex] + ' | 收益率: <strong>' + currentRate + '%/5秒</strong>');
+                                logs.push('战力: ' + formatPowerWithUnit(powerBefore, currentPower.unit) + ' → ' + formatPowerWithUnit(power, currentPower.unit));
+                                logs.push('增长: <span style="color: #28a745;">' + formatPowerWithUnit(power - powerBefore, currentPower.unit) + '</span> | 用时: ' + formatTime(stageDuration));
+                                
+                                dayStageIndex++;
+                                if (dayStageIndex < 4 && stageSeconds[dayStageIndex] > 0) {
+                                    logs.push('⬇️ 收益降低到 <strong>' + config.rates[dayStageIndex] + '%/5秒</strong> (' + stageNames[dayStageIndex] + ')');
+                                }
+                            }
+                        }
+                        
+                        if (dailyPills > 0) {
+                            if (day === 1 && pillUsedTodayAlready) {
+                                logs.push('💎 今日已吃过无极魔丹，跳过本次结算');
+                            } else {
+                                var beforePillPower = power;
+                                power = safePowerMultiply(power, dailyBonusMultiplier);
+                                totalPillsUsed += dailyPills;
+                                logs.push('💎 <strong style="color: #FFD700;">今日挂机结束，食用无极魔丹</strong>');
+                                logs.push('💎 获得' + dailyPills + '颗，战力: ' + formatPowerWithUnit(beforePillPower, currentPower.unit) + ' → ' + formatPowerWithUnit(power, currentPower.unit));
+                            }
+                        }
+                        
+                        logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                    }
+                    
+                    document.getElementById('daily4h-result-target-label').textContent = '最终战斗力';
+                    document.getElementById('daily4h-result-target').textContent = formatPowerWithUnit(power, currentPower.unit);
+                    document.getElementById('daily4h-result-days-label').textContent = '挂机天数';
+                    document.getElementById('daily4h-result-days').textContent = days + ' 天';
+                }
+                
+                logs.push('✅ <strong>计算完成！</strong>');
+                logs.push('总天数: <strong>' + (mode === 'power' ? totalDays : days) + '</strong> 天 | 计算步数: ' + iterations);
+                logs.push('最终战力: <strong style="color: #28a745;">' + formatPowerWithUnit(power, currentPower.unit) + '</strong>');
+                if (totalTowelsUsed > 0) logs.push('🧴 使用搓澡巾: <strong>' + totalTowelsUsed + '</strong> 个');
+                if (totalPillsUsed > 0) logs.push('💎 消耗无极魔丹: <strong>' + totalPillsUsed.toLocaleString() + '</strong> 颗');
+                
+                document.getElementById('daily4h-result-current').textContent = formatPowerWithUnit(currentPower.value, currentPower.unit);
+                document.getElementById('daily4h-detail-content').innerHTML = logs.join('<br>');
+                resultEl.style.display = 'block';
+                resultEl.scrollIntoView({behavior: 'smooth'});
+                
+            } catch (e) {
+                errorEl.textContent = e.message;
+                errorEl.style.display = 'block';
+            }
+        }
+        
+        // ========== 无极魔丹计算 ==========
+        var WUJI_MECHANISM_DESC = {
+            compound: '📈 <strong>复利叠加</strong>：每颗魔丹在上一颗的基础上再增加 0.010000%，公式为 <code>最终战力 = 当前战力 × (1 + 增长率)^颗数</code>。',
+            linear: '➕ <strong>线性叠加</strong>：每颗魔丹固定增加 0.010000%，公式为 <code>最终战力 = 当前战力 × (1 + 增长率 × 颗数)</code>。'
+        };
+        
+        function toggleWujiMechanism() {
+            var mechanism = document.getElementById('wuji-mechanism').value;
+            document.getElementById('wuji-mechanism-desc-text').innerHTML = WUJI_MECHANISM_DESC[mechanism];
+        }
+        
+        function toggleWujiMode() {
+            var mode = document.getElementById('wuji-mode').value;
+            document.getElementById('wuji-target-power-group').classList.toggle('hidden', mode !== 'target');
+            document.getElementById('wuji-count-group').classList.toggle('hidden', mode !== 'count');
+        }
+        
+        function calculateWuji() {
+            var errorEl = document.getElementById('wuji-error');
+            var resultEl = document.getElementById('wuji-result');
+            errorEl.style.display = 'none';
+            
+            try {
+                var mode = document.getElementById('wuji-mode').value;
+                var mechanism = document.getElementById('wuji-mechanism').value;
+                var currentPower = getPowerWithUnit('wuji-current-power', 'wuji-current-unit');
+                
+                if (!currentPower || currentPower.value <= 0) throw new Error('请输入有效的当前战斗力');
+                
+                var growthRatePercent = WUJI_GROWTH_RATE;
+                var growthRate = growthRatePercent / 100;
+                var isCompound = (mechanism === 'compound');
+                
+                var logs = [];
+                logs.push('📊 <strong>无极魔丹计算</strong>');
+                logs.push('起始战力: <strong>' + formatPowerWithUnit(currentPower.value, currentPower.unit) + '</strong>');
+                logs.push('每颗增长率: <strong>' + growthRatePercent + '%</strong>');
+                logs.push('加成机制: <strong>' + (isCompound ? '复利叠加' : '线性叠加') + '</strong>');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                
+                var targetPower, pillCount, finalPower, multiplier;
+                
+                if (mode === 'target') {
+                    targetPower = getPowerWithUnit('wuji-target-power', 'wuji-target-unit');
+                    var currentPowerNum = typeof currentPower.value === 'string' ? parseFloat(currentPower.value) : currentPower.value;
+                    var targetPowerNum = typeof targetPower.value === 'string' ? parseFloat(targetPower.value) : targetPower.value;
+                    if (!targetPower || targetPowerNum <= currentPowerNum) throw new Error('目标战斗力必须大于当前战斗力');
+                    
+                    logs.push('目标战力: <strong>' + formatPowerWithUnit(targetPower.value, targetPower.unit) + '</strong>');
+                    
+                    var powerRatio = targetPowerNum / currentPowerNum;
+                    
+                    if (isCompound) {
+                        var n = Math.log(powerRatio) / Math.log(1 + growthRate);
+                        pillCount = Math.ceil(n);
+                        finalPower = targetPowerNum;
+                        logs.push('计算公式: n = log(目标/当前) / log(1 + 增长率)');
+                        logs.push('计算结果: n = ' + n.toFixed(4) + ' → 向上取整为 <strong>' + pillCount.toLocaleString() + '</strong> 颗');
+                    } else {
+                        var n = (powerRatio - 1) / growthRate;
+                        pillCount = Math.ceil(n);
+                        finalPower = targetPowerNum;
+                        logs.push('计算公式: n = (目标/当前 - 1) / 增长率');
+                        logs.push('计算结果: n = ' + n.toFixed(4) + ' → 向上取整为 <strong>' + pillCount.toLocaleString() + '</strong> 颗');
+                    }
+                    
+                    multiplier = powerRatio;
+                    document.getElementById('wuji-result-target-label').textContent = '目标战斗力';
+                    document.getElementById('wuji-result-count-label').textContent = '需要无极魔丹';
+                } else {
+                    pillCount = parseInt(document.getElementById('wuji-count').value) || 0;
+                    if (pillCount <= 0) throw new Error('无极魔丹数量必须大于0');
+                    
+                    logs.push('使用数量: <strong>' + pillCount.toLocaleString() + '</strong> 颗');
+                    
+                    var currentPowerNum = typeof currentPower.value === 'string' ? parseFloat(currentPower.value) : currentPower.value;
+                    if (isCompound) {
+                        finalPower = safePowerMultiply(currentPowerNum, Math.pow(1 + growthRate, pillCount));
+                        logs.push('计算公式: 最终战力 = 当前战力 × (1 + 增长率)^颗数');
+                        logs.push('代入数值: ' + formatPowerWithUnit(currentPower.value, currentPower.unit) + ' × (1 + ' + growthRate + ')^' + pillCount.toLocaleString());
+                    } else {
+                        finalPower = safePowerMultiply(currentPowerNum, 1 + pillCount * growthRate);
+                        logs.push('计算公式: 最终战力 = 当前战力 × (1 + 增长率 × 颗数)');
+                        logs.push('代入数值: ' + formatPowerWithUnit(currentPower.value, currentPower.unit) + ' × (1 + ' + growthRate + ' × ' + pillCount.toLocaleString() + ')');
+                    }
+                    
+                    targetPower = { value: finalPower, unit: currentPower.unit };
+                    multiplier = finalPower / currentPowerNum;
+                    document.getElementById('wuji-result-target-label').textContent = '最终战斗力';
+                    document.getElementById('wuji-result-count-label').textContent = '使用无极魔丹';
+                }
+                
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                logs.push('✅ 计算完成');
+                logs.push('起始战力: <strong>' + formatPowerWithUnit(currentPower.value, currentPower.unit) + '</strong>');
+                logs.push('最终战力: <strong>' + formatPowerWithUnit(finalPower) + '</strong>');
+                logs.push('战力增长: <strong>' + formatPowerWithUnit(finalPower - (typeof currentPower.value === 'string' ? parseFloat(currentPower.value) : currentPower.value)) + '</strong>');
+                logs.push('增长倍数: <strong>' + multiplier.toFixed(4) + '</strong> 倍');
+                
+                document.getElementById('wuji-result-current').textContent = formatPowerWithUnit(currentPower.value, currentPower.unit);
+                document.getElementById('wuji-result-target').textContent = formatPowerWithUnit(finalPower);
+                document.getElementById('wuji-result-rate').textContent = growthRatePercent + '%/颗';
+                document.getElementById('wuji-result-count').textContent = pillCount.toLocaleString() + ' 颗';
+                document.getElementById('wuji-result-multiplier').textContent = multiplier.toFixed(4) + ' 倍';
+                
+                document.getElementById('wuji-detail-content').innerHTML = logs.join('<br>');
+                resultEl.style.display = 'block';
+                resultEl.scrollIntoView({behavior: 'smooth'});
+                
+            } catch (e) {
+                errorEl.textContent = e.message;
+                errorEl.style.display = 'block';
+            }
+        }
+        
+        // ========== 轮回秘宝计算 ==========
+        function calculateTreasure() {
+            var errorEl = document.getElementById('treasure-error');
+            var resultEl = document.getElementById('treasure-result');
+            errorEl.style.display = 'none';
+            
+            try {
+                var treasureCount = parseInt(document.getElementById('treasure-count').value) || 0;
+                var pillsPerGroup = parseInt(document.getElementById('treasure-pills-per-group').value) || 3000;
+                var currentPower = getPowerWithUnit('treasure-current-power', 'treasure-current-unit');
+                
+                if (treasureCount <= 0) throw new Error('请输入有效的秘宝个数');
+                if (pillsPerGroup <= 0) throw new Error('请输入有效的保底无极魔丹个数');
+                if (!currentPower || currentPower.value <= 0) throw new Error('请输入有效的当前战斗力');
+                
+                var GROUP_SIZE = 2000;
+                var fullGroups = Math.floor(treasureCount / GROUP_SIZE);
+                var remainder = treasureCount % GROUP_SIZE;
+                var pillsFromFullGroups = fullGroups * pillsPerGroup;
+                var pillsFromRemainder = Math.floor(remainder * pillsPerGroup / GROUP_SIZE);
+                var totalPills = pillsFromFullGroups + pillsFromRemainder;
+                
+                var currentPowerNum = typeof currentPower.value === 'string' ? parseFloat(currentPower.value) : currentPower.value;
+                var multiplier = Math.pow(1 + WUJI_GROWTH_RATE / 100, totalPills);
+                var finalPower = safePowerMultiply(currentPowerNum, multiplier);
+                var powerGrowth = finalPower - currentPowerNum;
+                
+                var logs = [];
+                logs.push('📊 <strong>轮回秘宝计算</strong>');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                logs.push('🎁 <strong>输入参数</strong>');
+                logs.push('轮回秘宝个数: <strong>' + treasureCount.toLocaleString() + '</strong> 个');
+                logs.push('一组秘宝数量: <strong>' + GROUP_SIZE.toLocaleString() + '</strong> 个');
+                logs.push('一组保底无极魔丹: <strong>' + pillsPerGroup.toLocaleString() + '</strong> 个');
+                logs.push('当前战力: <strong>' + formatPowerWithUnit(currentPower.value, currentPower.unit) + '</strong>');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                
+                logs.push('📦 <strong>无极魔丹数量计算</strong>');
+                logs.push('完整组数: ' + treasureCount.toLocaleString() + ' ÷ ' + GROUP_SIZE.toLocaleString() + ' = <strong>' + fullGroups + '</strong> 组');
+                logs.push('剩余秘宝: ' + treasureCount.toLocaleString() + ' % ' + GROUP_SIZE.toLocaleString() + ' = <strong>' + remainder.toLocaleString() + '</strong> 个');
+                logs.push('');
+                if (fullGroups > 0) {
+                    logs.push('完整组获得魔丹: ' + fullGroups + ' × ' + pillsPerGroup.toLocaleString() + ' = <strong>' + pillsFromFullGroups.toLocaleString() + '</strong> 个');
+                }
+                if (remainder > 0) {
+                    var rawPills = remainder * pillsPerGroup / GROUP_SIZE;
+                    logs.push('剩余秘宝获得魔丹: ' + remainder.toLocaleString() + ' × ' + pillsPerGroup.toLocaleString() + ' ÷ ' + GROUP_SIZE.toLocaleString());
+                    logs.push('　　= ' + rawPills.toFixed(2) + ' → <strong>' + pillsFromRemainder.toLocaleString() + '</strong> 个（向下取整）');
+                }
+                logs.push('');
+                logs.push('💎 <strong style="color: #FFD700;">总计获得无极魔丹: ' + totalPills.toLocaleString() + ' 个</strong>');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                
+                logs.push('💪 <strong>战力计算</strong>');
+                logs.push('无极魔丹增长率: <strong>' + WUJI_GROWTH_RATE + '%/颗</strong>');
+                logs.push('无极魔丹数量: <strong>' + totalPills.toLocaleString() + '</strong> 颗');
+                logs.push('');
+                logs.push('计算公式: 最终战力 = 当前战力 × (1 + ' + WUJI_GROWTH_RATE + '%)^魔丹数');
+                logs.push('代入数值: ' + formatPowerWithUnit(currentPower.value, currentPower.unit) + ' × (1 + ' + (WUJI_GROWTH_RATE / 100) + ')^' + totalPills.toLocaleString());
+                logs.push('');
+                logs.push('战力增长倍数: <strong style="color: #28a745;">' + multiplier.toFixed(6) + '</strong> 倍');
+                logs.push('<hr style="border: none; border-top: 1px dashed #ddd; margin: 10px 0;">');
+                
+                logs.push('✅ <strong>计算结果</strong>');
+                logs.push('');
+                logs.push('📊 秘宝统计:');
+                logs.push('　　轮回秘宝: <strong>' + treasureCount.toLocaleString() + '</strong> 个');
+                logs.push('　　获得魔丹: <strong style="color: #FFD700;">' + totalPills.toLocaleString() + '</strong> 个');
+                logs.push('');
+                logs.push('💪 战力变化:');
+                logs.push('　　吃丹前: <strong>' + formatPowerWithUnit(currentPower.value, currentPower.unit) + '</strong>');
+                logs.push('　　吃丹后: <strong style="color: #28a745; font-size: 1.1em;">' + formatPowerWithUnit(finalPower) + '</strong>');
+                logs.push('');
+                logs.push('📈 增长统计:');
+                logs.push('　　战力增长: <strong style="color: #28a745;">+' + formatPowerWithUnit(powerGrowth) + '</strong>');
+                logs.push('　　增长倍数: <strong style="color: #28a745;">' + multiplier.toFixed(4) + ' 倍</strong>');
+                logs.push('　　增长百分比: <strong style="color: #28a745;">+' + ((multiplier - 1) * 100).toFixed(2) + '%</strong>');
+                
+                document.getElementById('treasure-result-count').textContent = treasureCount.toLocaleString() + ' 个';
+                document.getElementById('treasure-result-groups').textContent = fullGroups + ' 组';
+                document.getElementById('treasure-result-remainder').textContent = remainder.toLocaleString() + ' 个';
+                document.getElementById('treasure-result-pills').textContent = totalPills.toLocaleString() + ' 个';
+                document.getElementById('treasure-result-multiplier').textContent = multiplier.toFixed(4) + ' 倍';
+                document.getElementById('treasure-result-current').textContent = formatPowerWithUnit(currentPower.value, currentPower.unit);
+                document.getElementById('treasure-result-final').textContent = formatPowerWithUnit(finalPower);
+                
+                document.getElementById('treasure-detail-content').innerHTML = logs.join('<br>');
+                resultEl.style.display = 'block';
+                resultEl.scrollIntoView({behavior: 'smooth'});
+                
+            } catch (e) {
+                errorEl.textContent = e.message;
+                errorEl.style.display = 'block';
+            }
+        }
+        
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            switchCalculator();
+            toggleWujiMechanism();
+        });
+    </script>
+</body>
+</html>

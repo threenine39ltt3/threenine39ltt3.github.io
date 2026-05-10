@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>赛博导航 - 一键吃丹官网</title>
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #bf00ff;
+            --neon-green: #00ff41;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(20, 20, 35, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 雪花特效 */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* 霓虹背景 */
+        .neon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .neon-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .neon-pink {
+            width: 400px;
+            height: 400px;
+            background: var(--neon-pink);
+            top: -100px;
+            right: -100px;
+        }
+
+        .neon-cyan {
+            width: 500px;
+            height: 500px;
+            background: var(--neon-cyan);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 1s;
+        }
+
+        .neon-purple {
+            width: 350px;
+            height: 350px;
+            background: var(--neon-purple);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+
+        /* 网格背景 */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 主容器 */
+        #wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 18px 14px 26px;
+            max-width: min(calc(100vw - 160px), 1400px);
+            margin: 0 auto;
+        }
+
+        @media screen and (max-width: 768px) {
+            #wrapper {
+                padding: 25px 10px;
+                max-width: 100%;
+            }
+        }
+
+        /* 头部区域 */
+        .header-section {
+            text-align: center;
+            margin-bottom: 16px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo-container {
+            margin-bottom: 8px;
+        }
+
+        .logo-img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid var(--neon-cyan);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.8);
+        }
+
+        .site-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 1.8vw + 1rem, 1.85rem);
+            font-weight: 700;
+            margin: 8px 0 4px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .site-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 导航区域 */
+        .nav-section {
+            margin: 18px 0 14px;
+        }
+
+        /* 分类标签 */
+        .category-tabs {
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 8px;
+            animation: fadeInDown 0.6s ease;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            padding: 0 4px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .category-tab {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .category-tab:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .category-tab.active {
+            opacity: 1;
+            font-weight: 600;
+            transform: translateY(-2px);
+            color: var(--neon-cyan);
+            border-bottom: 2px solid var(--neon-cyan);
+            padding-bottom: 8px;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+        .category-hidden {
+            display: none !important;
+        }
+
+        /* 导航网格 */
+        .nav-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            animation: fadeInUp 0.6s ease;
+            animation-fill-mode: both;
+            overflow: visible;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            width: auto;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 255, 255, 0.3);
+            background: rgba(30, 30, 50, 0.9);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            border-color: var(--neon-cyan);
+        }
+
+        .nav-item-text {
+            display: inline-block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        /* 推荐角标 */
+        .nav-item-recommend-badge {
+            position: absolute;
+            top: -8px;
+            right: 14px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .nav-item-recommend-badge span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 18px;
+            padding: 0 9px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            border-radius: 999px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(255, 0, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 公告区域 */
+        .announcement-box {
+            background: transparent;
+            border-radius: 0;
+            padding: 16px 20px;
+            margin: 0 auto 30px;
+            max-width: 600px;
+            box-shadow: none;
+            overflow: hidden;
+        }
+
+        .announcement-static {
+            font-size: 0.95rem;
+            text-align: center;
+            padding: 4px 0;
+            color: var(--text-secondary);
+        }
+
+        .announcement-static a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+        }
+
+        .announcement-static a:hover {
+            text-decoration: underline;
+        }
+
+        /* 页脚 */
+        .footer-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .footer-info {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin: 8px 0;
+        }
+
+        .footer-info a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-info a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        /* 移动端适配 */
+        @media screen and (max-width: 768px) {
+            .header-section {
+                margin-bottom: 25px;
+            }
+
+            .logo-container {
+                margin-bottom: 15px;
+            }
+
+            .site-title {
+                font-size: 1.8rem;
+                margin: 12px 0 8px;
+            }
+
+            .site-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+            }
+
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .nav-section {
+                margin: 25px 0;
+            }
+
+            .category-tabs {
+                gap: 6px;
+                padding: 0 2px;
+                margin-bottom: 18px;
+                justify-content: flex-start;
+            }
+
+            .category-tab {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .category-tab.active {
+                padding-bottom: 6px;
+            }
+
+            .nav-grid {
+                flex-direction: row;
+                align-items: stretch;
+                justify-content: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .nav-item {
+                padding: 12px 16px;
+                font-size: 0.88rem;
+                flex: 0 0 auto;
+                width: auto;
+            }
+
+            .nav-item-text {
+                max-width: 100%;
+                white-space: normal;
+                text-overflow: clip;
+                overflow: visible;
+            }
+
+            .nav-item-recommend-badge {
+                top: -6px;
+                right: 10px;
+            }
+
+            .nav-item-recommend-badge span {
+                min-height: 16px;
+                padding: 0 7px;
+                font-size: 10px;
+            }
+
+            .footer-section {
+                margin-top: 30px;
+                padding-top: 25px;
+            }
+
+            .announcement-box {
+                padding: 14px 16px;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .site-title {
+                font-size: 1.5rem;
+            }
+
+            .logo-img {
+                width: 62px;
+                height: 62px;
+            }
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-cyan), var(--neon-purple));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--neon-purple), var(--neon-pink));
+        }
+    </style>
+</head>
+<body>
+    <!-- 雪花容器 -->
+    <div id="snow-container"></div>
+
+    <!-- 霓虹灯光背景 -->
+    <div class="neon-bg">
+        <div class="neon-light neon-pink"></div>
+        <div class="neon-light neon-cyan"></div>
+        <div class="neon-light neon-purple"></div>
+    </div>
+
+    <!-- 网格背景 -->
+    <div class="grid-overlay"></div>
+
+    <!-- 主容器 -->
+    <div id="wrapper">
+        <!-- 头部区域 -->
+        <header class="header-section">
+            <div class="logo-container">
+                <div class="logo-img" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0a0a0f, #1a1a2e); font-size: 40px;">◈</div>
+            </div>
+            <h1 class="site-title">赛博导航</h1>
+            <p class="site-subtitle">一键吃丹 · 云手机 · 计算器 · 教程</p>
+        </header>
+
+        <!-- 公告区域 -->
+        <div class="announcement-box">
+            <div class="announcement-static">
+                <span style="color: var(--neon-cyan);">✦</span> 欢迎使用赛博导航，有问题请联系 <a href="https://qm.qq.com/q/dVQUyy63Di" target="_blank">QQ群：1105018929</a> <span style="color: var(--neon-cyan);">✦</span>
+            </div>
+        </div>
+
+        <!-- 导航区域 -->
+        <nav class="nav-section">
+            <!-- 分类标签 -->
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="script">脚本</button>
+                <button class="category-tab" data-category="cloud">云手机</button>
+                <button class="category-tab" data-category="calc">计算器</button>
+                <button class="category-tab" data-category="group">交流群</button>
+                <button class="category-tab" data-category="tutorial">视频教程</button>
+            </div>
+
+            <!-- 脚本分类 -->
+            <div class="nav-grid" data-category-content="script">
+                <a href="https://pay.ldxp.cn/shop/7PR9IKI0/2e85aj" class="nav-item" target="_blank">
+                    <span class="nav-item-text">脚本自助下单</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取下载链接')">
+                    <span class="nav-item-text">一键吃丹下载</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取下载链接')">
+                    <span class="nav-item-text">轮回丹下载</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取下载链接')">
+                    <span class="nav-item-text">和平小黑屋</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取下载链接')">
+                    <span class="nav-item-text">灵光查询</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取下载链接')">
+                    <span class="nav-item-text">和平精英下载</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服查询订单')">
+                    <span class="nav-item-text">订单查询</span>
+                </a>
+            </div>
+
+            <!-- 云手机分类 -->
+            <div class="nav-grid category-hidden" data-category-content="cloud">
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取链接')">
+                    <span class="nav-item-recommend-badge"><span>推荐</span></span>
+                    <span class="nav-item-text">安卓傲晨云手机</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取链接')">
+                    <span class="nav-item-text">VMOS云手机【安卓】</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取链接')">
+                    <span class="nav-item-recommend-badge"><span>推荐</span></span>
+                    <span class="nav-item-text">ACE安卓云手机【KVIP】</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取链接')">
+                    <span class="nav-item-text">骆驼云苹果云手机【se2】</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取链接')">
+                    <span class="nav-item-text">星星云苹果云手机【KVIP】</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('请联系客服获取链接')">
+                    <span class="nav-item-text">快云游苹果云手机【KVIP】</span>
+                </a>
+            </div>
+
+            <!-- 计算器分类 -->
+            <div class="nav-grid category-hidden" data-category-content="calc">
+                <a href="修仙计算器.html" class="nav-item">
+                    <span class="nav-item-recommend-badge"><span>热门</span></span>
+                    <span class="nav-item-text">修仙计算器</span>
+                </a>
+            </div>
+
+            <!-- 交流群分类 -->
+            <div class="nav-grid category-hidden" data-category-content="group">
+                <a href="https://qm.qq.com/q/dVQUyy63Di" class="nav-item" target="_blank">
+                    <span class="nav-item-text">交流反馈群</span>
+                </a>
+            </div>
+
+            <!-- 视频教程分类 -->
+            <div class="nav-grid category-hidden" data-category-content="tutorial">
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">安卓傲晨云教程</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">安卓ACE教程</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">苹果星星云教程</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">自动精灵小黑屋教程</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">云手机复制粘贴授权教程</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">续费教程</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="showToast('教程视频制作中，敬请期待')">
+                    <span class="nav-item-text">骆驼云文档教程</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- 页脚 -->
+        <footer class="footer-section">
+            <div class="footer-info">
+                <p>© 2026 赛博导航 - 一键吃丹官网</p>
+                <p>Powered by <span style="color: var(--neon-cyan);">Cyber</span> <span style="color: var(--neon-pink);">Navigation</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(20, 20, 35, 0.95); color: var(--neon-cyan); padding: 16px 32px; border-radius: 12px; border: 1px solid var(--neon-cyan); box-shadow: 0 0 30px rgba(0, 255, 255, 0.3); z-index: 10000; font-size: 14px; backdrop-filter: blur(10px);"></div>
+
+    <script>
+        // 雪花特效
+        function createSnowflakes() {
+            const snowContainer = document.getElementById('snow-container');
+            const snowflakeCount = 50;
+            const snowflakes = ['❄', '❅', '❆', '•', '◦'];
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                createSnowflake(snowContainer, snowflakes);
+            }
+        }
+
+        function createSnowflake(container, snowflakes) {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+            snowflake.style.left = Math.random() * 100 + '%';
+            const size = Math.random() * 15 + 10;
+            snowflake.style.fontSize = size + 'px';
+            const duration = Math.random() * 5 + 5;
+            snowflake.style.animationDuration = duration + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            container.appendChild(snowflake);
+
+            snowflake.addEventListener('animationend', () => {
+                snowflake.remove();
+                createSnowflake(container, snowflakes);
+            });
+        }
+
+        // 分类切换
+        function initCategoryTabs() {
+            const tabs = document.querySelectorAll('.category-tab');
+            const contents = document.querySelectorAll('[data-category-content]');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const category = tab.dataset.category;
+
+                    // 切换标签状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // 切换内容显示
+                    contents.forEach(content => {
+                        if (content.dataset.categoryContent === category) {
+                            content.classList.remove('category-hidden');
+                        } else {
+                            content.classList.add('category-hidden');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            initCategoryTabs();
+        });
+    </script>
+</body>
+</html>
